@@ -1,3 +1,4 @@
+import psycopg
 from flask import (
     Flask, render_template, request,
     redirect, session, url_for, jsonify
@@ -32,12 +33,12 @@ app = Flask(__name__)
 app.secret_key = (
     os.environ.get("SECRET_KEY")
     or env_values.get("SECRET_KEY")
-    or "finova_local_development_key_change_before_deployment"
+    or ("finova_local_development_key_change_before_deployment" if not os.environ.get("DATABASE_URL") else None)
 )
 
 GROQ_API_KEY = (
-    env_values.get("GROQ_API_KEY")
-    or os.environ.get("GROQ_API_KEY")
+    os.environ.get("GROQ_API_KEY")
+    or env_values.get("GROQ_API_KEY")
     or ""
 ).strip()
 
@@ -54,10 +55,7 @@ groq_client = (
 # DATABASE CONNECTION
 # ==========================================
 
-def get_db():
-    conn = sqlite3.connect(DATABASE)
-    conn.row_factory = sqlite3.Row
-    return conn
+from db import get_db
 
 
 # ==========================================
@@ -180,7 +178,7 @@ def register():
 
             conn.commit()
 
-        except sqlite3.IntegrityError:
+        except (sqlite3.IntegrityError, psycopg.IntegrityError):
             return "Email already registered!", 400
 
         finally:
@@ -868,6 +866,6 @@ if __name__ == "__main__":
     app.run(
         host="127.0.0.1",
         port=5001,
-        debug=True,
+        debug=False,
         use_reloader=False
     )

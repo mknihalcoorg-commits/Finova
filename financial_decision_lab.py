@@ -18,10 +18,7 @@ DATABASE = BASE_DIR / "database.db"
 decision_bp = Blueprint("decision_lab", __name__)
 
 
-def get_db():
-    conn = sqlite3.connect(DATABASE)
-    conn.row_factory = sqlite3.Row
-    return conn
+from db import get_db
 
 
 def init_db():

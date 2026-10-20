@@ -1,3 +1,4 @@
+from db import get_db
 
 import sqlite3
 from pathlib import Path
@@ -7,7 +8,7 @@ DATABASE = BASE_DIR / "database.db"
 
 
 def setup_email_preferences():
-    conn = sqlite3.connect(DATABASE)
+    conn = get_db()
 
     conn.execute("""
         CREATE TABLE IF NOT EXISTS email_preferences (
