@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monthly Intelligence Reports | Finova</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #090f20;
+    color: #f4f6ff;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 22px 6%;
+    background: #131c33;
+    border-bottom: 1px solid #2d3c5d;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #a78bfa;
+}
+
+.back {
+    color: #c9d5f2;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #5130a3, #174785);
+    border-radius: 22px;
+    padding: 35px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    margin: 0 0 12px;
+    font-size: 32px;
+}
+
+.hero p {
+    color: #dce5ff;
+    line-height: 1.7;
+}
+
+.card {
+    background: #151f38;
+    border: 1px solid #30405f;
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 24px;
+}
+
+.card h2 {
+    margin: 0 0 20px;
+}
+
+.filters {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.field {
+    flex: 1;
+    min-width: 200px;
+}
+
+label {
+    display: block;
+    color: #afbfde;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+input {
+    width: 100%;
+    background: #0c1529;
+    border: 1px solid #405171;
+    border-radius: 11px;
+    padding: 13px;
+    color: white;
+    font: inherit;
+    color-scheme: dark;
+}
+
+button, .btn {
+    display: inline-block;
+    border: 0;
+    border-radius: 11px;
+    padding: 14px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    color: #fff;
+    text-align: center;
+}
+
+.primary {
+    background: linear-gradient(120deg, #7856ed, #348de8);
+}
+
+.secondary {
+    background: #263a61;
+    border: 1px solid #526998;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.stat {
+    background: #111b32;
+    border: 1px solid #30405f;
+    border-radius: 17px;
+    padding: 25px;
+}
+
+.stat p {
+    margin: 0 0 16px;
+    color: #a7b8d8;
+}
+
+.stat h3 {
+    margin: 0;
+    font-size: 28px;
+    overflow-wrap: anywhere;
+}
+
+.green { color: #45e0b0; }
+.red { color: #ff879c; }
+.blue { color: #8eacff; }
+.purple { color: #c1a8ff; }
+
+.section-heading {
+    margin: 30px 0 18px;
+    font-size: 22px;
+}
+
+.category {
+    margin-bottom: 22px;
+}
+
+.category-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    color: #d5def5;
+}
+
+.progress {
+    width: 100%;
+    height: 12px;
+    background: #0b1427;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #7756ed, #42a6f5);
+    transition: width 0.5s ease;
+}
+
+.ai-box {
+    background: #0c162c;
+    border: 1px solid #6851b3;
+    border-radius: 15px;
+    padding: 25px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.8;
+    color: #e3dcff;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.history-table th,
+.history-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #34415e;
+}
+
+.history-table th {
+    color: #b5c3e0;
+    font-size: 13px;
+}
+
+.history-table td {
+    font-size: 14px;
+}
+
+.hint {
+    color: #94a9cf;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.empty {
+    padding: 20px;
+    background: #101a31;
+    border-radius: 12px;
+    color: #a7b8d8;
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: #8d9fc0;
+    font-size: 12px;
+}
+
+@media (max-width: 750px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .filters {
+        align-items: stretch;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">✦ FINOVA</div>
+    <a href="/dashboard" class="back">
+        ← Back to Dashboard
+    </a>
+</nav>
+
+<div class="container">
+
+    <section class="hero">
+        <h1>📑 AI Monthly Financial Intelligence Reports</h1>
+        <p>
+            Understand your monthly income, expenses, savings,
+            and spending patterns. Receive AI-powered financial
+            insights and download professional PDF reports.
+        </p>
+    </section>
+
+    <!-- MONTH SELECTOR -->
+    <section class="card">
+        <h2>📅 Select Reporting Month</h2>
+
+        <form method="GET"
+              action="/monthly-reports"
+              class="filters">
+
+            <div class="field">
+                <label for="month">Choose Month</label>
+                <input
+                    type="month"
+                    id="month"
+                    name="month"
+                    value="{{ selected_month }}"
+                    required
+                >
+            </div>
+<button class="btn primary" type="submit">
+                🔍 Generate Report
+            </button>
+
+            <a
+                class="btn secondary"
+                href="{{ url_for('monthly_reports.download_monthly_pdf', month=selected_month) }}"
+            >
+                📥 Download PDF
+            </a>
+            
+    </form>
+            
+<form action="{{ url_for('monthly_reports.email_monthly_pdf') }}" method="POST" style="margin-top: 12px;">
+    <input type="hidden" name="month" value="{{ selected_month }}">
+
+    <button type="submit" class="btn secondary">
+        📧 Send PDF to Gmail
+    </button>
+</form>
+
+        <p class="hint">
+            Your report uses income and expense transactions
+            recorded in Finova for the selected month.
+        </p>
+    </section>
+
+    <!-- AUTOMATIC MONTHLY EMAIL PREFERENCES -->
+    <section class="card">
+        <h2>📬 Automatic Monthly Email Reports</h2>
+        <p class="hint">
+            Choose whether Finova should email your personal financial PDF report
+            on the 1st of each month. Emails are off by default.
+        </p>
+        <p>
+            Current preference:
+            <strong>{{ "Enabled" if email_opted_in|default(false) else "Disabled" }}</strong>
+        </p>
+        <form method="POST" action="/monthly-reports/email-preferences">
+            <input type="hidden" name="csrf_token" value="{{ email_preference_csrf }}">
+            <input type="hidden" name="enabled"
+                   value="{{ '0' if email_opted_in|default(false) else '1' }}">
+            <button type="submit" class="btn primary">
+                {{ "Disable Monthly Emails" if email_opted_in|default(false) else "Enable Monthly Emails" }}
+            </button>
+        </form>
+    </section>
+
+    <!-- FINANCIAL SUMMARY -->
+    <h2 class="section-heading">
+        📊 {{ report.month_name }} {{ report.year }}
+        Financial Summary
+    </h2>
+
+    <section class="stats">
+
+        <div class="stat">
+            <p>Total Income</p>
+            <h3 class="green">
+                ₹{{ "{:,.2f}".format(report.income) }}
+            </h3>
+        </div>
+
+        <div class="stat">
+            <p>Total Expenses</p>
+            <h3 class="red">
+                ₹{{ "{:,.2f}".format(report.expenses) }}
+            </h3>
+        </div>
+
+        <div class="stat">
+        <p>Net Cash Flow</p>
+            <h3 class="blue">
+                ₹{{ "{:,.2f}".format(report.balance) }}
+            </h3>
+        </div>
+
+    </section>
+
+    <!-- MONTHLY PERFORMANCE -->
+    <h2 class="section-heading">💡 Monthly Performance</h2>
+
+    <section class="stats">
+
+        <div class="stat">
+            <p>Income Transactions</p>
+            <h3 class="purple">
+                {{ report.income_count }}
+            </h3>
+        </div>
+
+        <div class="stat">
+            <p>Expense Transactions</p>
+            <h3 class="purple">
+                {{ report.expense_count }}
+            </h3>
+        </div>
+
+        <div class="stat">
+            <p>Net Cash Flow as % of Income</p>
+            <h3 class="green">
+                {% if report.savings_rate is not none %}
+                    {{ report.savings_rate }}%
+                {% else %}
+                    N/A
+                {% endif %}
+            </h3>
+        </div>
+
+    </section>
+
+    <!-- CATEGORY BREAKDOWN -->
+    <section class="card" style="margin-top: 30px;">
+
+        <h2>📈 Spending by Category</h2>
+
+        {% if report.categories %}
+
+            {% for category in report.categories %}
+
+                <div class="category">
+
+                    <div class="category-header">
+                        <strong>{{ category.name }}</strong>
+
+                        <span>
+                            ₹{{ "{:,.2f}".format(category.amount) }}
+                            ({{ category.percentage }}%)
+                        </span>
+                    </div>
+
+                    <div class="progress">
+                        <div
+                            class="progress-fill"
+                            data-percentage="{{ category.percentage }}"
+                        ></div>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+                No expense transactions found for this month.
+                Add expenses to view your spending breakdown.
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    <!-- AI INSIGHTS -->
+    <section class="card">
+
+        <h2>🤖 Finova AI Financial Insights</h2>
+
+        <div class="ai-box">{{ insights }}</div>
+
+        <p class="hint">
+            AI insights are generated from your monthly financial
+            totals and expense categories. They are educational
+            suggestions, not guaranteed financial outcomes.
+        </p>
+
+    </section>
+
+    <!-- REPORT HISTORY -->
+    <section class="card">
+
+        <h2>🗂 Downloaded Report History</h2>
+
+        {% if history %}
+
+            <div style="overflow-x: auto;">
+
+                <table class="history-table">
+
+                    <thead>
+                        <tr>
+                            <th>Report Month</th>
+                            <th>Generated At</th>
+                            <th>Download</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in history %}
+
+                            <tr>
+                                <td>{{ item.report_month }}</td>
+
+                                <td>{{ item.generated_at }}</td>
+
+                                <td>
+                                    <a
+                                        class="btn secondary"
+                                        href="{{ url_for('monthly_reports.download_monthly_pdf', month=item.report_month) }}"
+                                    >
+                                        📥 PDF
+                                    </a>
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="empty">
+                No downloaded reports yet.
+                Select a month and click Download PDF to create one.
+            </div>
+
+        {% endif %}
+
+        <p class="hint">
+            Downloading an earlier month generates a fresh report
+            using the currently recorded transactions.
+        </p>
+
+    </section>
+
+    <div class="footer">
+        © Finova — AI Personal Finance Ecosystem.
+        Reports are based on user-recorded financial information.
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const bars = document.querySelectorAll(
+        ".progress-fill[data-percentage]"
+    );
+
+    bars.forEach(function (bar) {
+        const value = Number(bar.dataset.percentage) || 0;
+        const safeValue = Math.max(0, Math.min(100, value));
+
+        bar.style.width = safeValue + "%";
+    });
+});
+</script>
+
+</body>
+</html>

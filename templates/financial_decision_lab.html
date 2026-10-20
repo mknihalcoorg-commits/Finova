@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial Decision Lab | Finova</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090f20;color:#f5f7ff;font-family:Segoe UI,Arial,sans-serif}a{color:#c4b5fd;text-decoration:none}nav{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#121c33;border-bottom:1px solid #33415d;padding:21px 5%}.logo{color:#b19aff;font-weight:800;font-size:26px}.wrap{max-width:1150px;margin:32px auto;padding:0 18px}.hero{padding:34px;background:linear-gradient(115deg,#5631a5,#1a5189);border-radius:20px;margin-bottom:24px}.hero h1{margin:0 0 10px;font-size:32px}.hero p{color:#e0e7ff;line-height:1.6}.card{background:#151f37;border:1px solid #33415e;border-radius:19px;padding:27px;margin-bottom:24px}.card h2{margin:0 0 14px}.hint{color:#a7b7d4;font-size:14px;line-height:1.65}.examples{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 24px}button{border:0;border-radius:10px;color:white;cursor:pointer;padding:12px 18px;font-weight:700}.example{background:#283c60;border:1px solid #536b95}.example:hover{background:#3b5078}.primary{background:linear-gradient(110deg,#7652ec,#358de8);margin-top:15px;font-size:16px}.danger{background:#823c51}.field{margin-bottom:18px}label{display:block;color:#c0cbe3;margin-bottom:8px;font-size:14px}input,textarea{width:100%;background:#0c152a;color:white;border:1px solid #445474;border-radius:10px;padding:13px;font:inherit}textarea{min-height:110px;resize:vertical}input:focus,textarea:focus{outline:2px solid #9176ec}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.stat{background:#0e192f;border:1px solid #344565;border-radius:14px;padding:18px;overflow-wrap:anywhere}.stat p{color:#aabbd7;font-size:13px}.stat h3{font-size:23px;margin:10px 0 0}.purple{color:#bca8ff}.green{color:#4cddb0}.blue{color:#78b7ff}.orange{color:#ffbd74}.section{color:#c6b8ff;margin:26px 0 18px}.output{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;background:#0c172b;border:1px solid #7057b5;border-radius:13px;padding:23px;color:#e8deff}.notice{padding:14px;background:#28384e;border-radius:10px;margin-bottom:18px}.history{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:16px 0;border-bottom:1px solid #33415e}.history:last-child{border:0}.history small{color:#aabbd7;display:block;margin-top:8px}@media(max-width:760px){.grid,.stats{grid-template-columns:1fr}.hero{padding:24px}.hero h1{font-size:25px}.card{padding:20px}}
+</style>
+</head>
+<body>
+<nav><div class="logo">✦ FINOVA</div><a href="/dashboard">← Back to Dashboard</a></nav>
+<main class="wrap">
+<section class="hero"><h1>🧠 AI Financial Decision Lab</h1><p>Create your own financial scenario, estimate savings and loan costs, and explore decisions with AI-powered insights.</p></section>
+{% with messages = get_flashed_messages() %}
+{% for message in messages %}<div class="notice">{{ message }}</div>{% endfor %}
+{% endwith %}
+<section class="card">
+<h2>✨ Build Your Own Scenario</h2>
+<p class="hint">Choose an example or describe any financial decision in your own words. Example amounts are editable.</p>
+<div class="examples">
+<button class="example" type="button" onclick="setExample('bike')">🏍 Buy a Bike</button>
+<button class="example" type="button" onclick="setExample('laptop')">💻 Buy a Laptop</button>
+<button class="example" type="button" onclick="setExample('business')">🏪 Start a Business</button>
+<button class="example" type="button" onclick="setExample('savings')">💰 Savings Goal</button>
+<button class="example" type="button" onclick="clearScenario()">✍️ Custom Scenario</button>
+</div>
+<form id="scenarioForm" method="POST" action="/decision-lab">
+<div class="field"><label for="title">Scenario Title</label><input id="title" name="title" maxlength="120" placeholder="Can I afford a motorcycle?" value="{{ current.title if current else '' }}" required></div>
+<div class="field"><label for="description">Describe Your Financial Situation</label><textarea id="description" name="description" maxlength="2000" placeholder="Explain what you want to do, and what concerns you." required>{{ current.description if current else '' }}</textarea></div>
+<h3 class="section">Your Financial Details</h3>
+<div class="grid">
+<div class="field"><label for="income">Monthly Income (₹)</label><input type="number" id="income" name="income" min="0" max="1000000000" step="0.01" value="{{ current.income if current else '' }}" required></div>
+<div class="field"><label for="expenses">Monthly Expenses (₹)</label><input type="number" id="expenses" name="expenses" min="0" max="1000000000" step="0.01" value="{{ current.expenses if current else '' }}" required></div>
+<div class="field"><label for="savings">Current Savings (₹)</label><input type="number" id="savings" name="savings" min="0" max="1000000000" step="0.01" value="{{ current.savings if current else '' }}" required></div>
+<div class="field"><label for="target">Financial Target (₹)</label><input type="number" id="target" name="target" min="0" max="1000000000" step="0.01" value="{{ current.target if current else '' }}" required></div>
+<div class="field"><label for="monthly_contribution">Monthly Savings Contribution (₹)</label><input type="number" id="monthly_contribution" name="monthly_contribution" min="0" max="1000000000" step="0.01" value="{{ current.monthly_contribution if current else '' }}" required></div>
+</div>
+<h3 class="section">Optional Loan Details</h3><p class="hint">Keep these values at zero if your decision doesn't involve a loan.</p>
+<div class="grid">
+<div class="field"><label for="loan_amount">Loan Amount (₹)</label><input type="number" id="loan_amount" name="loan_amount" min="0" max="1000000000" step="0.01" value="{{ current.loan_amount if current else 0 }}"></div>
+<div class="field"><label for="annual_interest">Annual Interest Rate (%)</label><input type="number" id="annual_interest" name="annual_interest" min="0" max="100" step="0.01" value="{{ current.annual_interest if current else 0 }}"></div>
+<div class="field"><label for="loan_months">Loan Duration (Months)</label><input type="number" id="loan_months" name="loan_months" min="0" max="600" step="1" value="{{ current.loan_months if current else 0 }}"></div>
+</div>
+<button type="submit" class="primary">✨ Analyze My Scenario with AI</button>
+</form>
+</section>
+{% if result %}
+<section class="card" id="results"><h2>📊 Your Financial Analysis</h2>
+<div class="stats">
+<div class="stat"><p>Monthly Cash Flow</p><h3 class="purple">₹{{ '%.2f'|format(result.disposable) }}</h3></div>
+<div class="stat"><p>Amount Still Needed</p><h3 class="blue">₹{{ '%.2f'|format(result.remaining) }}</h3></div>
+<div class="stat"><p>Time to Reach Goal</p><h3 class="green">{% if result.months_to_goal is none %}Not available{% else %}{{ result.months_to_goal }} months{% endif %}</h3></div>
+<div class="stat"><p>Estimated Loan EMI</p><h3 class="orange">₹{{ '%.2f'|format(result.emi) }}</h3></div>
+<div class="stat"><p>Cash Flow After EMI</p><h3 class="blue">₹{{ '%.2f'|format(result.after_emi) }}</h3></div>
+<div class="stat"><p>Monthly Savings Plan</p><h3 class="{{ 'green' if result.contribution_affordable else 'orange' }}">{{ 'Within cash flow' if result.contribution_affordable else 'Exceeds cash flow' }}</h3></div>
+</div><p class="hint">Estimates assume constant income, expenses, contributions and interest. They exclude taxes, unexpected expenses, investment returns and additional loan charges.</p>
+</section>
+{% endif %}
+{% if analysis %}
+<section class="card"><h2>🤖 Finova AI Financial Analysis</h2><div class="output">{{ analysis }}</div><p class="hint">Educational information only, not professional financial advice. AI service outages may result in a basic fallback explanation.</p></section>
+{% endif %}
+<section class="card"><h2>🗂 Saved Scenario History</h2>
+{% if history %}
+{% for item in history %}
+<div class="history"><div><strong>{{ item.title }}</strong><small>Target: ₹{{ '%.2f'|format(item.target) }} · {{ item.created_at }}</small></div><form method="POST" action="/decision-lab/delete/{{ item.id }}" onsubmit="return confirm('Delete this scenario?')"><button class="danger" type="submit">Delete</button></form></div>
+{% endfor %}
+{% else %}<p class="hint">No saved scenarios yet. Your submitted scenarios will appear here.</p>{% endif %}
+</section>
+</main>
+<script>
+const examples = {
+  bike: {title:'Can I afford a motorcycle?', description:'Should I buy a motorcycle now with a loan, or save money and buy it later?', target:120000},
+  laptop: {title:'Should I buy a new laptop?', description:'I need a laptop for study and work. Can I afford it without affecting my savings?', target:60000},
+  business: {title:'Can I start a small business?', description:'I want to start a business. How much should I save and what financial risks should I consider?', target:80000},
+  savings: {title:'How can I reach my savings goal?', description:'I want to build savings steadily. How long will it take and is my plan realistic?', target:50000}
+};
+function setExample(kind) {
+  const example = examples[kind];
+  document.getElementById('title').value = example.title;
+  document.getElementById('description').value = example.description;
+  document.getElementById('target').value = example.target;
+  document.getElementById('title').focus();
+}
+function clearScenario() {
+  document.getElementById('scenarioForm').reset();
+  ['title','description','target'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('title').focus();
+}
+</script>
+</body>
+</html>

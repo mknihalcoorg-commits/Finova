@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Income | Finova</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            min-height: 100vh;
+            color: #222;
+        }
+
+        .navbar {
+            background: white;
+            padding: 20px 6%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1769e0;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 55px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1769e0;
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 28px;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d8dce5;
+            border-radius: 8px;
+            font-size: 15px;
+            background: white;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #1769e0;
+        }
+
+        textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            margin-top: 27px;
+            padding: 14px;
+            background: #1769e0;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #0f55bd;
+        }
+
+        .back {
+            display: block;
+            margin-top: 22px;
+            text-align: center;
+            color: #1769e0;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 550px) {
+            .container {
+                margin: 25px 15px;
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="logo">Finova</div>
+    </div>
+
+    <!-- ADD INCOME FORM -->
+    <div class="container">
+
+        <h1>💰 Add Income</h1>
+
+        <p class="subtitle">
+            Record your earnings and manage your finances.
+        </p>
+
+        <form method="POST" action="{{ url_for('add_income') }}">
+
+            <!-- AMOUNT -->
+            <label for="amount">Amount (₹)</label>
+
+            <input
+                type="number"
+                id="amount"
+                name="amount"
+                placeholder="Enter income amount"
+                min="0.01"
+                step="0.01"
+                required
+            >
+
+            <!-- SOURCE -->
+            <label for="source">Income Source</label>
+
+            <select id="source" name="source" required>
+                <option value="">Select Income Source</option>
+                <option value="Salary">Salary</option>
+                <option value="Part-time Job">Part-time Job</option>
+                <option value="Freelancing">Freelancing</option>
+                <option value="Business">Business</option>
+                <option value="Scholarship">Scholarship</option>
+                <option value="Gift">Gift</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <!-- DESCRIPTION -->
+            <label for="description">Description</label>
+
+            <textarea
+                id="description"
+                name="description"
+                placeholder="Example: October part-time salary"
+            ></textarea>
+
+            <!-- DATE -->
+            <label for="date">Date</label>
+
+            <input
+                type="date"
+                id="date"
+                name="date"
+                required
+            >
+
+            <!-- SAVE BUTTON -->
+            <button type="submit" class="submit-btn">
+                + Save Income
+            </button>
+
+        </form>
+
+        <!-- BACK BUTTON -->
+        <a href="{{ url_for('dashboard') }}" class="back">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+</html>
+
+

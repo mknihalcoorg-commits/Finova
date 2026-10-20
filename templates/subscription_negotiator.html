@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Subscription Negotiator | Finova</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #080e1e;
+    color: #fff;
+}
+
+a { color: #c4b5fd; text-decoration: none; }
+
+nav {
+    padding: 22px 6%;
+    background: #111a30;
+    border-bottom: 1px solid #303c59;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #a78bfa;
+}
+
+.container {
+    max-width: 1180px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.hero {
+    padding: 38px;
+    border-radius: 22px;
+    background: linear-gradient(120deg,#4c2b9a,#174785);
+    margin-bottom: 28px;
+}
+
+.hero h1 {
+    font-size: 34px;
+    margin: 0 0 12px;
+}
+
+.hero p { color: #d8dfff; line-height: 1.7; }
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat {
+    padding: 26px;
+    border: 1px solid #344160;
+    border-radius: 18px;
+    background: #141f36;
+}
+
+.stat p { color: #9cacca; }
+
+.stat h2 {
+    font-size: 30px;
+    margin: 12px 0 0;
+}
+
+.green { color: #4adeaa; }
+.purple { color: #bba7ff; }
+.blue { color: #6dbbff; }
+
+.card {
+    background: #141e35;
+    border: 1px solid #303d59;
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 28px;
+}
+
+.card h2 { margin-top: 0; }
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+}
+
+label {
+    display: block;
+    color: #bdc8e0;
+    margin-bottom: 9px;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 15px;
+    border-radius: 11px;
+    border: 1px solid #43516e;
+    background: #0b1428;
+    color: white;
+    font-size: 15px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #a78bfa;
+}
+
+button {
+    border: 0;
+    padding: 13px 19px;
+    border-radius: 11px;
+    color: white;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.primary {
+    background: linear-gradient(120deg,#7856ed,#348de8);
+    margin-top: 22px;
+    font-size: 16px;
+}
+
+.danger { background: #87334d; }
+.negotiate { background: #5942a8; }
+
+.table-wrap { overflow-x: auto; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+}
+
+th, td {
+    padding: 16px 12px;
+    text-align: left;
+    border-bottom: 1px solid #303d59;
+}
+
+th { color: #aab8d5; font-size: 13px; }
+td { color: #e0e7f7; }
+
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.actions form { margin: 0; }
+
+.message {
+    background: #0c172b;
+    border: 1px solid #6550ad;
+    border-radius: 14px;
+    padding: 23px;
+    white-space: pre-wrap;
+    line-height: 1.8;
+    color: #e1d9ff;
+}
+
+.notice {
+    background: #1d3342;
+    border: 1px solid #3c796f;
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+.empty {
+    color: #aab8d5;
+    text-align: center;
+    padding: 28px;
+}
+
+.hint {
+    color: #94a6c7;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+@media(max-width:750px) {
+    .stats, .form-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 27px; }
+    .hero { padding: 25px; }
+    .card { padding: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">✦ FINOVA</div>
+    <a href="/dashboard">← Back to Dashboard</a>
+</nav>
+
+<div class="container">
+
+    <div class="hero">
+        <h1>🔄 AI Subscription Negotiator</h1>
+        <p>
+            Manage recurring payments, discover possible savings,
+            and use AI to request better subscription prices.
+        </p>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="notice">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="stats">
+        <div class="stat">
+            <p>Monthly Subscription Cost</p>
+            <h2 class="purple">
+                ₹{{ "%.2f"|format(total_monthly) }}
+            </h2>
+        </div>
+
+        <div class="stat">
+            <p>Estimated Yearly Cost</p>
+            <h2 class="blue">
+                ₹{{ "%.2f"|format(total_yearly) }}
+            </h2>
+        </div>
+
+        <div class="stat">
+            <p>Potential Monthly Savings</p>
+            <h2 class="green">
+                ₹{{ "%.2f"|format(potential_savings) }}
+            </h2>
+        </div>
+    </div>
+
+    {% if negotiation_message %}
+    <div class="card">
+        <h2>🤖 Your AI Negotiation Message</h2>
+        <div class="message" id="aiMessage">{{ negotiation_message }}</div>
+        <button class="primary" type="button" onclick="copyMessage()">
+            📋 Copy Message
+        </button>
+        <p class="hint">
+            This is a draft only. Finova does not contact
+            providers or negotiate automatically.
+        </p>
+    </div>
+    {% endif %}
+
+    <div class="card">
+        <h2>➕ Add a Subscription</h2>
+
+        <form action="/subscriptions" method="POST">
+
+            <div class="form-grid">
+                <div>
+                    <label>Subscription Name</label>
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Netflix, Spotify, Gym..."
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label>Subscription Price (₹)</label>
+                    <input
+                        type="number"
+                        name="amount"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="499"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label>Billing Cycle</label>
+                    <select name="billing_cycle">
+                        <option value="Monthly">Monthly</option>
+                        <option value="Yearly">Yearly</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>How Often Do You Use It?</label>
+                    <select name="usage_level">
+                        <option value="High">High Usage</option>
+                        <option value="Medium">Medium Usage</option>
+                        <option value="Low">Low Usage</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Next Renewal Date (Optional)</label>
+                    <input type="date" name="renewal_date">
+                </div>
+            </div>
+
+            <button class="primary" type="submit">
+                + Save Subscription
+            </button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>📋 My Subscriptions</h2>
+
+        {% if subscriptions %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Subscription</th>
+                        <th>Price</th>
+                        <th>Billing</th>
+                        <th>Usage</th>
+                        <th>Renewal</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                {% for item in subscriptions %}
+                    <tr>
+                        <td>{{ item.name }}</td>
+                        <td>₹{{ "%.2f"|format(item.amount) }}</td>
+                        <td>{{ item.billing_cycle }}</td>
+                        <td>{{ item.usage_level }}</td>
+                        <td>{{ item.renewal_date or "Not set" }}</td>
+                        <td>
+                            <div class="actions">
+                                <form method="POST"
+                                      action="/subscriptions/negotiate/{{ item.id }}">
+                                    <button class="negotiate" type="submit">
+                                        🤖 Negotiate
+                                    </button>
+                                </form>
+
+                                <form method="POST"
+                                      action="/subscriptions/delete/{{ item.id }}"
+                                      onsubmit="return confirm('Delete this subscription?')">
+                                    <button class="danger" type="submit">
+                                        Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty">
+            No subscriptions added yet. Add your first subscription above.
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>💡 Finova Savings Intelligence</h2>
+        <p class="hint">
+            Potential savings are estimated from subscriptions marked
+            Low Usage. These savings are possible only if you actually
+            cancel or reduce the cost of those subscriptions.
+            Yearly subscriptions are converted to monthly averages.
+        </p>
+        <p class="hint">
+            Renewal dates are recorded for reference. Automatic
+            notifications and provider cancellation are not enabled.
+        </p>
+    </div>
+
+</div>
+
+<script>
+function copyMessage() {
+    const text = document.getElementById("aiMessage").innerText;
+
+    navigator.clipboard.writeText(text)
+        .then(() => alert("Message copied!"))
+        .catch(() => alert("Unable to copy automatically."));
+}
+</script>
+
+</body>
+</html>

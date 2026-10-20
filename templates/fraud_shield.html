@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Fraud Shield | Finova</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #090f20;
+            color: white;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 7%;
+            background: #111a30;
+            border-bottom: 1px solid #29334c;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #a78bfa;
+        }
+
+        a {
+            color: #c4b5fd;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .heading h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #a9b4cc;
+            line-height: 1.6;
+        }
+
+        .card {
+            background: #141e35;
+            padding: 30px;
+            border: 1px solid #303b57;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 12px 35px #0003;
+        }
+
+        .card h2 {
+            margin-top: 0;
+        }
+
+        textarea {
+            width: 100%;
+            height: 170px;
+            background: #0b1428;
+            border: 1px solid #405073;
+            border-radius: 12px;
+            color: white;
+            padding: 17px;
+            font-size: 15px;
+            resize: vertical;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #a78bfa;
+        }
+
+        button {
+            background: linear-gradient(120deg, #7657ed, #3c9be8);
+            border: none;
+            border-radius: 12px;
+            padding: 15px 25px;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 18px;
+            width: 100%;
+        }
+
+        button:hover {
+            opacity: .9;
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: wait;
+        }
+
+        .result {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 14px;
+            background: #0c162b;
+            border: 1px solid #405073;
+        }
+
+        .risk {
+            display: inline-block;
+            padding: 9px 15px;
+            border-radius: 30px;
+            background: #49321d;
+            color: #ffd28a;
+            font-weight: bold;
+        }
+
+        .result p, .result li {
+            line-height: 1.7;
+            color: #d5def0;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .feature {
+            background: #141e35;
+            padding: 22px;
+            border-radius: 16px;
+            border: 1px solid #303b57;
+        }
+
+        .feature h3 {
+            color: #c4b5fd;
+        }
+
+        .feature p {
+            color: #a9b4cc;
+            line-height: 1.6;
+        }
+
+        .warning {
+            color: #ffcc8b;
+            font-size: 13px;
+            margin-top: 16px;
+        }
+
+        @media (max-width: 700px) {
+            .features { grid-template-columns: 1fr; }
+            .heading h1 { font-size: 28px; }
+            .card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">✦ FINOVA</div>
+        <a href="/dashboard">← Dashboard</a>
+    </nav>
+
+    <main class="container">
+
+        <div class="heading">
+            <h1>🛡️ AI Fraud & Scam Shield</h1>
+            <p>
+                Protect your financial life with intelligent
+                scam warning analysis.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>🔍 Scan Suspicious Message</h2>
+
+            <p style="color:#a9b4cc">
+                Paste a suspicious SMS, WhatsApp message,
+                UPI request, or website link.
+            </p>
+
+            <textarea
+                id="message"
+                maxlength="5000"
+                placeholder="Example: Congratulations! You won ₹50,000. Pay a processing fee to claim your prize."
+            ></textarea>
+
+            <button id="scanBtn" onclick="scanFraud()">
+                🛡️ Analyze Scam Risk
+            </button>
+
+            <div id="result" class="result">
+                <h2>Analysis Result</h2>
+                <p><span class="risk" id="riskLevel"></span></p>
+                <div id="analysis"></div>
+            </div>
+
+            <p class="warning">
+                ⚠️ This tool identifies warning signs.
+                It cannot confirm that a message is safe or fraudulent.
+                Never share OTPs, PINs, passwords or banking credentials.
+            </p>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <h3>📱 UPI Scam Awareness</h3>
+                <p>
+                    Understand suspicious payment requests,
+                    QR-code scams and fake refund messages.
+                </p>
+            </div>
+
+            <div class="feature">
+                <h3>🔐 Phishing Detection</h3>
+                <p>
+                    Identify warning signs in fake bank
+                    alerts and suspicious login links.
+                </p>
+            </div>
+
+            <div class="feature">
+                <h3>🤖 AI Safety Guidance</h3>
+                <p>
+                    Receive explanations and practical
+                    safety suggestions.
+                </p>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        async function scanFraud() {
+            const message = document.getElementById("message").value.trim();
+            const button = document.getElementById("scanBtn");
+            const result = document.getElementById("result");
+            const riskLevel = document.getElementById("riskLevel");
+            const analysis = document.getElementById("analysis");
+
+            if (!message) {
+                alert("Please enter a message to analyze.");
+                return;
+            }
+
+            button.disabled = true;
+            button.textContent = "Analyzing...";
+            result.style.display = "block";
+            riskLevel.textContent = "Checking";
+            analysis.textContent = "Please wait...";
+
+            try {
+                const response = await fetch("/api/fraud-shield", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({message: message})
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Analysis failed.");
+                }
+
+                riskLevel.textContent =
+                    data.risk_level || data.risk || "Assessment available";
+
+                analysis.textContent =
+                    data.explanation ||
+                    data.analysis ||
+                    data.reply ||
+                    "No explanation returned.";
+
+            } catch (error) {
+                riskLevel.textContent = "Error";
+                analysis.textContent = error.message;
+            } finally {
+                button.disabled = false;
+                button.textContent = "🛡️ Analyze Scam Risk";
+            }
+        }
+    </script>
+
+</body>
+</html>

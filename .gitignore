@@ -1,0 +1,25 @@
+# Secret credentials
+.env
+.env.*
+!.env.example
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# Python temporary files
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# Temporary files
+*.log
+.DS_Store
+# AI test scripts
+test_groq.py
+test_gemini.py
+templates/test_groq.py

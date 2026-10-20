@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Financial Coach | Finova</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f5f7fb;
+            color: #222;
+        }
+
+        .navbar {
+            background: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1769e0;
+        }
+
+        .nav-link {
+            color: #1769e0;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 35px auto;
+            padding: 0 15px;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            color: #1769e0;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #777;
+            line-height: 1.6;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 22px;
+            border-radius: 13px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .summary-card h3 {
+            color: #777;
+            font-size: 14px;
+            margin-top: 0;
+        }
+
+        .summary-card .amount {
+            color: #1769e0;
+            font-size: 25px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .chat-box {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: #1769e0;
+            color: white;
+            padding: 20px;
+        }
+
+        .chat-header h2 {
+            margin: 0 0 7px;
+            font-size: 21px;
+        }
+
+        .chat-header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 13px;
+        }
+
+        .messages {
+            height: 360px;
+            overflow-y: auto;
+            padding: 20px;
+            background: #fafcff;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 13px 16px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-size: 14px;
+        }
+
+        .bot {
+            background: #e8f0ff;
+            color: #173a75;
+            margin-right: auto;
+        }
+
+        .user {
+            background: #1769e0;
+            color: white;
+            margin-left: auto;
+        }
+
+        .suggestions {
+            padding: 15px 20px 5px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .suggestion {
+            border: 1px solid #1769e0;
+            background: white;
+            color: #1769e0;
+            border-radius: 20px;
+            padding: 9px 13px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .suggestion:hover {
+            background: #e8f0ff;
+        }
+
+        .chat-form {
+            display: flex;
+            gap: 10px;
+            padding: 20px;
+        }
+
+        .chat-input {
+            flex: 1;
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid #d5dce8;
+            border-radius: 9px;
+            font-size: 15px;
+        }
+
+        .send-btn {
+            background: #1769e0;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 13px 22px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .send-btn:hover {
+            background: #0f55bd;
+        }
+
+        .send-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .disclaimer {
+            padding: 0 20px 18px;
+            color: #777;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 650px) {
+            .summary {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                margin-top: 20px;
+            }
+
+            .messages {
+                height: 320px;
+            }
+
+            .message {
+                max-width: 95%;
+            }
+
+            .chat-form {
+                padding: 12px;
+            }
+
+            .send-btn {
+                padding: 12px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">Finova</div>
+
+        <a href="{{ url_for('dashboard') }}" class="nav-link">
+            ← Dashboard
+        </a>
+    </nav>
+
+    <main class="container">
+
+        <!-- PAGE HEADING -->
+        <section class="heading">
+            <h1>🤖 AI Financial Coach</h1>
+
+            <p>
+                Your personal financial assistant.
+                Ask questions about expenses, budgets,
+                savings and financial planning.
+            </p>
+        </section>
+
+        <!-- FINANCIAL SUMMARY -->
+        <section class="summary">
+
+            <div class="summary-card">
+                <h3>💰 Total Income</h3>
+                <div class="amount">
+                    ₹{{ "%.2f"|format(income|default(0)) }}
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <h3>💸 Total Expenses</h3>
+                <div class="amount">
+                    ₹{{ "%.2f"|format(expenses|default(0)) }}
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <h3>💳 Remaining Balance</h3>
+                <div class="amount">
+                    ₹{{ "%.2f"|format(balance|default(0)) }}
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CHATBOT -->
+        <section class="chat-box">
+
+            <div class="chat-header">
+                <h2>💬 Chat with Finova AI</h2>
+                <p>Your smart financial companion</p>
+            </div>
+
+            <!-- MESSAGES -->
+            <div class="messages" id="messages" aria-live="polite">
+
+                <div class="message bot">
+                    Hello! 👋 I'm Finova AI.
+
+                    I can help you understand your
+                    spending, plan budgets and find
+                    ways to save money.
+
+                    What would you like to know?
+                </div>
+
+            </div>
+
+            <!-- SUGGESTED QUESTIONS -->
+            <div class="suggestions">
+
+                <button class="suggestion"
+                        type="button"
+                        data-question="Analyze my spending">
+                    📊 Analyze Spending
+                </button>
+
+                <button class="suggestion"
+                        type="button"
+                        data-question="How can I save more money?">
+                    💰 Savings Tips
+                </button>
+
+                <button class="suggestion"
+                        type="button"
+                        data-question="Help me plan my budget">
+                    📅 Budget Advice
+                </button>
+
+                <button class="suggestion"
+                        type="button"
+                        data-question="How is my financial health?">
+                    ❤️ Financial Health
+                </button>
+
+            </div>
+
+            <!-- CHAT INPUT -->
+            <form class="chat-form" id="chatForm">
+
+                <input
+                    class="chat-input"
+                    type="text"
+                    id="userInput"
+                    placeholder="Ask Finova AI a question..."
+                    maxlength="1000"
+                    autocomplete="off"
+                    required
+                >
+
+                <button class="send-btn"
+                        type="submit"
+                        id="sendButton">
+                    Send
+                </button>
+
+            </form>
+
+            <p class="disclaimer">
+                Finova AI provides general financial
+                information, not professional investment
+                or financial advice.
+            </p>
+
+        </section>
+
+    </main>
+
+    <script>
+        const messages = document.getElementById("messages");
+        const chatForm = document.getElementById("chatForm");
+        const userInput = document.getElementById("userInput");
+        const sendButton = document.getElementById("sendButton");
+
+        function addMessage(text, sender) {
+            const bubble = document.createElement("div");
+
+            bubble.className = "message " + sender;
+            bubble.textContent = text;
+
+            messages.appendChild(bubble);
+            messages.scrollTop = messages.scrollHeight;
+
+            return bubble;
+        }
+
+        async function sendMessage(question) {
+            const text = question.trim();
+
+            if (!text || sendButton.disabled) {
+                return;
+            }
+
+            addMessage(text, "user");
+
+            userInput.value = "";
+            sendButton.disabled = true;
+            sendButton.textContent = "Wait...";
+
+            const loadingMessage = addMessage(
+                "Finova AI is thinking...",
+                "bot"
+            );
+
+            try {
+                const response = await fetch("/api/ai-coach", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        message: text
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.error || "Unable to get a response."
+                    );
+                }
+
+                loadingMessage.textContent =
+                    data.reply || "No response received.";
+
+            } catch (error) {
+                loadingMessage.textContent =
+                    "AI Coach is not connected yet. " +
+                    "Please complete the Flask backend setup.";
+
+                console.error(error);
+            } finally {
+                sendButton.disabled = false;
+                sendButton.textContent = "Send";
+                userInput.focus();
+                messages.scrollTop = messages.scrollHeight;
+            }
+        }
+
+        chatForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+            sendMessage(userInput.value);
+        });
+
+        document.querySelectorAll(".suggestion").forEach(
+            function(button) {
+                button.addEventListener("click", function() {
+                    sendMessage(button.dataset.question);
+                });
+            }
+        );
+    </script>
+
+</body>
+</html>

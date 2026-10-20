@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Finova - Your Smart Finance Partner</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #ffffff;
+            color: #102a5c;
+        }
+
+        /* NAVBAR */
+        nav {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            color: #102a5c;
+        }
+
+        .logo span {
+            color: #1769ff;
+        }
+
+        .tagline {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #102a5c;
+            font-weight: 600;
+        }
+
+        .login-btn {
+            background: #1769ff;
+            color: white;
+            padding: 13px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 520px;
+            background: linear-gradient(120deg, #edf6ff, #f8fbff);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 7%;
+        }
+
+        .hero-text {
+            width: 48%;
+        }
+
+        .hero-text h1 {
+            font-size: 55px;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .hero-text h1 span {
+            color: #1769ff;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #52698f;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .primary-btn {
+            background: #1769ff;
+            color: white;
+            padding: 16px 30px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .secondary-btn {
+            border: 2px solid #1769ff;
+            color: #1769ff;
+            padding: 14px 30px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* DASHBOARD CARD */
+        .dashboard {
+            width: 430px;
+            background: white;
+            padding: 25px;
+            border-radius: 22px;
+            box-shadow: 0 15px 40px rgba(30,100,200,0.15);
+        }
+
+        .dashboard h3 {
+            margin-bottom: 15px;
+        }
+
+        .balance {
+            background: linear-gradient(135deg, #1769ff, #315cff);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .balance small {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .balance strong {
+            font-size: 30px;
+        }
+
+        .money-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .income {
+            color: #0ba678;
+        }
+
+        .expense {
+            color: #ef4444;
+        }
+
+        .saving {
+            color: #1769ff;
+        }
+
+        .chart {
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #1769ff 0deg 125deg,
+                #8b5cf6 125deg 200deg,
+                #22c55e 200deg 260deg,
+                #f59e0b 260deg 360deg
+            );
+            position: relative;
+        }
+
+        .circle::after {
+            content: "Expenses";
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            top: 25px;
+            left: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* FEATURES */
+        .features {
+            padding: 70px 7%;
+            text-align: center;
+        }
+
+        .features h2 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .features > p {
+            color: #64748b;
+            margin-bottom: 45px;
+        }
+
+        .feature-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            padding: 30px;
+            border-radius: 18px;
+            text-align: left;
+            min-height: 220px;
+        }
+
+        .card1 {
+            background: #eef7ff;
+        }
+
+        .card2 {
+            background: #f4efff;
+        }
+
+        .card3 {
+            background: #effbf5;
+        }
+
+        .card4 {
+            background: #fff8e8;
+        }
+
+        .icon {
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #102a5c;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        footer p {
+            margin: 5px;
+        }
+
+        /* MOBILE */
+        @media (max-width: 900px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                flex-direction: column;
+                gap: 50px;
+            }
+
+            .hero-text {
+                width: 100%;
+            }
+
+            .hero-text h1 {
+                font-size: 40px;
+            }
+
+            .dashboard {
+                width: 100%;
+            }
+
+            .feature-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+
+        <div>
+            <div class="logo">Fin<span>ova</span></div>
+            <div class="tagline">Your Smart Finance Partner</div>
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#features">Features</a>
+            <a href="#">About</a>
+        </div>
+
+        <a href="/login" class="login-btn">Login</a>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="hero-text">
+
+            <h1>
+                Take Control of Your
+                <span>Money with AI</span>
+            </h1>
+
+            <p>
+                Finova - AI Personal Finance Coach helps you track
+                expenses, manage budgets, plan your savings and
+                understand your financial habits with intelligent
+                AI-powered insights.
+            </p>
+
+            <div class="buttons">
+                <a href="/register" class="primary-btn">
+                    Get Started →
+                </a>
+
+                <a href="/login" class="secondary-btn">
+                    Login
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- FINANCIAL DASHBOARD -->
+        <div class="dashboard">
+
+            <h3>Financial Overview</h3>
+
+            <div class="balance">
+                <small>Total Balance</small>
+                <strong>₹24,580</strong>
+            </div>
+
+            <div class="money-row">
+
+                <div class="income">
+                    <small>Income</small>
+                    <strong>+₹35,000</strong>
+                </div>
+
+                <div class="expense">
+                    <small>Expenses</small>
+                    <strong>-₹10,420</strong>
+                </div>
+
+                <div class="saving">
+                    <small>Savings</small>
+                    <strong>₹8,500</strong>
+                </div>
+
+            </div>
+
+            <h4>Spending Overview</h4>
+
+            <div class="chart">
+                <div class="circle"></div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+    <section class="features" id="features">
+
+        <h2>Everything You Need to Manage Your Money</h2>
+
+        <p>
+            Smart tools designed to help you build better financial habits.
+        </p>
+
+
+        <div class="feature-container">
+
+            <div class="feature-card card1">
+                <div class="icon">📊</div>
+                <h3>Smart Expense Tracking</h3>
+                <p>
+                    Track your income and expenses and understand
+                    where your money is going.
+                </p>
+            </div>
+
+
+            <div class="feature-card card2">
+                <div class="icon">🤖</div>
+                <h3>AI Financial Coach</h3>
+                <p>
+                    Get intelligent suggestions and financial insights
+                    based on your spending habits.
+                </p>
+            </div>
+
+
+            <div class="feature-card card3">
+                <div class="icon">🎯</div>
+                <h3>Budget Planning</h3>
+                <p>
+                    Create monthly budgets and receive alerts when
+                    your spending increases.
+                </p>
+            </div>
+
+
+            <div class="feature-card card4">
+                <div class="icon">🐷</div>
+                <h3>Savings Goals</h3>
+                <p>
+                    Set savings goals and track your progress toward
+                    achieving them.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p><strong>Finova</strong></p>
+
+        <p>
+            AI Personal Finance Coach & Smart Financial Ecosystem
+        </p>
+
+        <p>
+            © 2026 Finova | All Rights Reserved
+        </p>
+
+    </footer>
+
+</body>
+</html>

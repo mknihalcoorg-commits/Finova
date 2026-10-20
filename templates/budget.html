@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Budget Planning | Finova</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f5f7fb;
+            color: #222;
+        }
+
+        .navbar {
+            background: white;
+            padding: 20px 6%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1769e0;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 45px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #1769e0;
+            margin-top: 0;
+        }
+
+        .subtitle {
+            color: #777;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 18px 0 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: #1769e0;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0f55bd;
+        }
+
+        .back {
+            display: block;
+            margin-top: 25px;
+            text-align: center;
+            color: #1769e0;
+            text-decoration: none;
+        }
+
+        .budget-list {
+            margin-top: 35px;
+        }
+
+        .budget-item {
+            background: #f8faff;
+            padding: 18px;
+            margin-top: 15px;
+            border-radius: 10px;
+        }
+
+        .budget-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-weight: bold;
+        }
+
+        .progress {
+            height: 12px;
+            background: #e5e7eb;
+            border-radius: 20px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #1769e0;
+            border-radius: 20px;
+            width: 0;
+        }
+
+        .progress-fill.warning {
+            background: #e59b32;
+        }
+
+        .progress-fill.danger {
+            background: #dc3545;
+        }
+
+        .remaining {
+            margin-top: 10px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .remaining.over {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                margin: 20px 12px;
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="logo">Finova</div>
+    </div>
+
+    <!-- BUDGET PLANNING -->
+    <div class="container">
+
+        <h1>📊 Budget Planning</h1>
+
+        <p class="subtitle">
+            Set a monthly spending limit and track your expenses.
+        </p>
+
+        <!-- CREATE BUDGET -->
+        <form method="POST" action="{{ url_for('budget') }}">
+
+            <label for="category">Category</label>
+
+            <select id="category" name="category" required>
+                <option value="">Select Category</option>
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Bills">Bills</option>
+                <option value="Education">Education</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Health">Health</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="amount">Monthly Budget (₹)</label>
+
+            <input
+                type="number"
+                id="amount"
+                name="amount"
+                min="0.01"
+                step="0.01"
+                placeholder="Example: 5000"
+                required
+            >
+
+            <label for="month">Month</label>
+
+            <input
+                type="month"
+                id="month"
+                name="month"
+                required
+            >
+
+            <button type="submit">
+                Save Budget
+            </button>
+
+        </form>
+
+        <!-- BUDGET LIST -->
+        <div class="budget-list">
+
+            <h2>Your Monthly Budgets</h2>
+
+            {% if budgets %}
+
+                {% for item in budgets %}
+
+                <div class="budget-item">
+
+                    <div class="budget-header">
+
+                        <span>
+                            {{ item.category }} — {{ item.month }}
+                        </span>
+
+                        <span>
+                            ₹{{ "%.2f"|format(item.spent) }}
+                            /
+                            ₹{{ "%.2f"|format(item.amount) }}
+                        </span>
+
+                    </div>
+
+                    <div class="progress">
+
+                        <div
+                            class="progress-fill {% if item.percent >= 100 %}danger{% elif item.percent >= 80 %}warning{% endif %}"
+                            data-percent="{{ item.percent }}"
+                        ></div>
+
+                    </div>
+
+                    <p class="remaining {% if item.remaining < 0 %}over{% endif %}">
+
+                        {% if item.remaining >= 0 %}
+
+                            ₹{{ "%.2f"|format(item.remaining) }}
+                            remaining
+
+                        {% else %}
+
+                            ₹{{ "%.2f"|format(-item.remaining) }}
+                            over budget
+
+                        {% endif %}
+
+                    </p>
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="subtitle">
+                    No budgets created yet.
+                    Add your first budget above.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" class="back">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+    <!-- SET PROGRESS BAR WIDTHS -->
+    <script>
+        document.querySelectorAll(".progress-fill").forEach(function(bar) {
+            const percent = Number(bar.dataset.percent) || 0;
+            const safePercent = Math.max(0, Math.min(percent, 100));
+            bar.style.width = safePercent + "%";
+        });
+    </script>
+
+</body>
+</html>
+

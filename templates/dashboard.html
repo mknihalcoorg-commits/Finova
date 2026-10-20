@@ -1,0 +1,617 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finova | Dashboard</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #0a1020;
+    color: #f4f7ff;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 255px;
+    background: #11192d;
+    border-right: 1px solid #293650;
+    padding: 28px 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    flex-shrink: 0;
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 800;
+    color: #a78bfa;
+    margin-bottom: 12px;
+}
+
+.tagline {
+    color: #93a6c9;
+    font-size: 12px;
+    margin-bottom: 35px;
+}
+
+.menu-title {
+    color: #7385a6;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 25px 12px 12px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 14px 13px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #d1ddf7;
+    transition: 0.2s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #25375b;
+    color: #fff;
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 32px 45px;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.topbar h1 {
+    font-size: 29px;
+    margin: 0 0 8px;
+}
+
+.topbar p {
+    color: #9eafd0;
+    margin: 0;
+}
+
+.profile {
+    padding: 12px 18px;
+    border-radius: 30px;
+    background: #1b2947;
+    color: #d8ccff;
+    font-weight: 600;
+}
+
+.welcome {
+    background: linear-gradient(115deg, #4d2a9b, #1d478e);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 30px;
+}
+
+.welcome h2 {
+    font-size: 27px;
+    margin: 0 0 12px;
+}
+
+.welcome p {
+    color: #e0e6ff;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 38px;
+}
+
+.stat-card {
+    background: #16213a;
+    border: 1px solid #2b3c5e;
+    border-radius: 19px;
+    padding: 28px;
+}
+
+.stat-card p {
+    color: #9db2d7;
+    margin: 0 0 18px;
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.income { color: #37dbab; }
+.expense { color: #ff8395; }
+.balance { color: #89aaff; }
+
+.section-heading {
+    font-size: 22px;
+    margin: 0 0 20px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-bottom: 42px;
+}
+
+.action-btn {
+    background: #1e3153;
+    border: 1px solid #48628e;
+    padding: 15px 20px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.action-btn:hover {
+    background: #354e80;
+}
+
+.features-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.features-heading h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.features-heading p {
+    color: #9fb6e4;
+    font-size: 13px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.feature-card {
+    display: flex;
+    flex-direction: column;
+    background: #16213a;
+    border: 1px solid #2b3c5e;
+    border-radius: 20px;
+    padding: 28px;
+    min-height: 290px;
+    transition: 0.2s;
+}
+
+a.feature-card:hover {
+    transform: translateY(-4px);
+    border-color: #9278ee;
+    background: #1d2b49;
+}
+
+.feature-icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #293b65;
+    border-radius: 16px;
+    font-size: 30px;
+    margin-bottom: 22px;
+}
+
+.feature-card h3 {
+    margin: 0 0 14px;
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+.feature-card p {
+    color: #9eb4d9;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0 0 24px;
+    flex: 1;
+}
+
+.badge {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 9px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+}
+
+.live {
+    background: #123e35;
+    color: #57dfb5;
+}
+
+.coming {
+    background: #302c48;
+    color: #b9a9d6;
+}
+
+.disabled {
+    opacity: 0.65;
+}
+
+.footer {
+    margin-top: 45px;
+    color: #91a4c8;
+    font-size: 12px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+@media (max-width: 1100px) {
+    .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .main {
+        padding: 28px;
+    }
+}
+
+@media (max-width: 750px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 20px;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        margin: 4px;
+    }
+
+    .main {
+        padding: 20px;
+    }
+
+    .stats,
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .welcome {
+        padding: 24px;
+    }
+
+    .features-heading {
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">✦ FINOVA</div>
+        <div class="tagline">
+            AI Personal Finance Ecosystem
+        </div>
+
+        <div class="menu-title">Main Menu</div>
+
+        <a href="/dashboard" class="active">
+            🏠 Dashboard
+        </a>
+
+        <a href="/add-income">
+            💰 Add Income
+        </a>
+
+        <a href="/add-expense">
+            💸 Add Expense
+        </a>
+
+        <div class="menu-title">Financial Tools</div>
+
+        <a href="/budget">
+            📊 Budget Planner
+        </a>
+
+        <a href="/ai-coach">
+            🤖 AI Finance Coach
+        </a>
+
+        <a href="/fraud-shield">
+            🛡️ Fraud & Scam Shield
+        </a>
+
+        <a href="/subscriptions">
+            🔄 Subscription Negotiator
+        </a>
+
+        <a href="/decision-lab">
+            🧪 Financial Decision Lab
+        </a>
+
+        <div class="menu-title">Account</div>
+
+        <a href="/logout">
+            🚪 Logout
+        </a>
+
+    </aside>
+
+    <!-- MAIN DASHBOARD -->
+    <main class="main">
+
+        <div class="topbar">
+
+            <div>
+                <h1>Financial Dashboard</h1>
+                <p>
+                    Manage your money smarter with Finova.
+                </p>
+            </div>
+
+            <div class="profile">
+                👤 {{ name | default('User', true) }}
+            </div>
+
+        </div>
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome">
+
+            <h2>
+                Welcome back, {{ name | default('User', true) }}! 👋
+            </h2>
+
+            <p>
+                Track your finances, manage expenses,
+                explore AI-powered tools, and make
+                better financial decisions.
+            </p>
+
+        </section>
+
+        <!-- FINANCIAL SUMMARY -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total Income</p>
+                <h2 class="income">
+                    ₹{{ "{:,.2f}".format(income | default(0, true) | float) }}
+                </h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Expenses</p>
+                <h2 class="expense">
+                    ₹{{ "{:,.2f}".format(expenses | default(0, true) | float) }}
+                </h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Available Balance</p>
+                <h2 class="balance">
+                    ₹{{ "{:,.2f}".format(balance | default(0, true) | float) }}
+                </h2>
+            </div>
+
+        </section>
+
+        <!-- QUICK ACTIONS -->
+        <section>
+
+            <h2 class="section-heading">
+                Quick Actions
+            </h2>
+
+            <div class="actions">
+
+                <a href="/add-income" class="action-btn">
+                    + Add Income
+                </a>
+
+                <a href="/add-expense" class="action-btn">
+                    + Add Expense
+                </a>
+
+                <a href="/budget" class="action-btn">
+                    📊 Manage Budget
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- FINOVA FEATURES -->
+        <section>
+
+            <div class="features-heading">
+                <h2>Explore Finova Features</h2>
+                <p>AI-powered financial tools</p>
+            </div>
+
+            <div class="feature-grid">
+
+                <!-- FEATURE 1: AI COACH -->
+                <a href="/ai-coach" class="feature-card">
+
+                    <div class="feature-icon">🤖</div>
+
+                    <h3>AI Personal Finance Coach</h3>
+
+                    <p>
+                        Ask questions about money and receive
+                        personalized financial guidance.
+                    </p>
+
+                    <span class="badge live">
+                        AVAILABLE NOW
+                    </span>
+
+                </a>
+
+                <!-- FEATURE 2: BUDGET PLANNER -->
+                <a href="/budget" class="feature-card">
+
+                    <div class="feature-icon">🎯</div>
+
+                    <h3>Smart Budget Planner</h3>
+
+                    <p>
+                        Plan spending by category, manage
+                        budgets, and track financial goals.
+                    </p>
+
+                    <span class="badge live">
+                        AVAILABLE NOW
+                    </span>
+
+                </a>
+
+                <!-- FEATURE 3: FRAUD SHIELD -->
+                <a href="/fraud-shield" class="feature-card">
+
+                    <div class="feature-icon">🛡️</div>
+
+                    <h3>AI Fraud & Scam Shield</h3>
+
+                    <p>
+                        Check suspicious messages and
+                        identify possible fraud and scam
+                        warning signs.
+                    </p>
+
+                    <span class="badge live">
+                        AVAILABLE NOW
+                    </span>
+
+                </a>
+
+                <!-- FEATURE 4: SUBSCRIPTION NEGOTIATOR -->
+                <a href="/subscriptions" class="feature-card">
+
+                    <div class="feature-icon">🔄</div>
+
+                    <h3>AI Subscription Negotiator</h3>
+
+                    <p>
+                        Track recurring subscriptions,
+                        identify possible savings, and
+                        generate discount request messages.
+                    </p>
+
+                    <span class="badge live">
+                        AVAILABLE NOW
+                    </span>
+
+                </a>
+
+                <!-- FEATURE 5: FINANCIAL DECISION LAB -->
+                <a href="/decision-lab" class="feature-card">
+
+                    <div class="feature-icon">🧪</div>
+
+                    <h3>AI Financial Decision Lab</h3>
+
+                    <p>
+                        Build your own financial scenarios,
+                        calculate affordability, compare
+                        decisions, and explore AI insights.
+                    </p>
+
+                    <span class="badge live">
+                        AVAILABLE NOW
+                    </span>
+
+                </a>
+
+                <!-- FEATURE 6: MONTHLY REPORTS -->
+                
+<a href="/monthly-reports" class="feature-card">
+
+    <div class="feature-icon">📑</div>
+
+    <h3>AI Monthly Intelligence Reports</h3>
+
+    <p>
+        Review monthly income, expenses, savings,
+        spending trends, and AI-powered financial insights.
+        Download professional monthly PDF reports.
+    </p>
+
+    <span class="badge available">
+        AVAILABLE NOW
+    </span>
+
+</a>
+
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            Finova provides financial planning assistance,
+            not guaranteed financial outcomes.
+            Subscription savings are estimates, and
+            AI-generated insights should be reviewed
+            before making financial decisions.
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
